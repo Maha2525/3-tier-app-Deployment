@@ -23,7 +23,7 @@ spec:
     spec:
       containers:
       - name: backend
-        image: public.ecr.aws/e0s8n6f1/three-tier-backend:latest
+        image: 731314751246.dkr.ecr.eu-central-1.amazonaws.com/backend
         imagePullPolicy: Always
         env:
           - name: MONGO_CONN_STR
