@@ -69,11 +69,13 @@ jobs:
       - name: Update kubeconfig for EKS
         run: |
           aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name ${{ secrets.EKS_CLUSTER_NAME }}
-
+      
       - name: Apply Kubernetes manifests and rollout new image
         env:
           IMAGE_URI: ${{ needs.build-and-push-ecr.outputs.image_uri }}
         run: |
+          kubectl create namespace workshop --dry-run=client -o yaml | kubectl apply -f -
+          kubectl apply -f k8s_manifests/mongo/
           kubectl apply -f k8s_manifests/
-          kubectl set image deployment/backend-deployment backend="$IMAGE_URI"
-          kubectl rollout status deployment/backend-deployment --timeout=180s
+          kubectl set image deployment/backend backend="$IMAGE_URI" -n workshop
+          kubectl rollout status deployment/backend -n workshop --timeout=180s
