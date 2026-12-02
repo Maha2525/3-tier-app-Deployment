@@ -78,4 +78,4 @@ jobs:
           kubectl apply -f k8s_manifests/mongo/
           kubectl apply -f k8s_manifests/
           kubectl set image deployment/backend backend="$IMAGE_URI" -n workshop
-          kubectl rollout status deployment/backend -n workshop --timeout=180s
+          kubectl rollout status deployment/backend -n workshop --timeout=180s 
